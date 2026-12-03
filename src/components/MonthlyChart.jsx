@@ -3,7 +3,7 @@ import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YA
 
 export default function MonthlyChart({ data }) {
     return (
-        <div className="chart-wrap">
+        <div className="h-[192px] mt-[14px] mr-[-5px] mb-[-2px] ml-[-6px] max-[560px]:h-[178px]">
             <ResponsiveContainer width="100%" height="100%">
                 <AreaChart data={data} margin={{ top: 14, right: 2, left: -18, bottom: 0 }}>
                     <defs>
@@ -21,13 +21,12 @@ export default function MonthlyChart({ data }) {
                         allowDecimals={false}
                     />
                     <Tooltip
-                        contentStyle={{
-                            background: "#1c222a",
-                            border: "1px solid #39424b",
-                            borderRadius: 7,
-                            color: "#e6edf3",
-                        }}
-                        labelStyle={{ color: "#e6edf3" }}
+                        content={({ active, payload, label }) => active && payload?.length ? (
+                            <div className="rounded-md border border-[#39424b] bg-[#1c222a] px-3 py-2 text-xs text-[#e6edf3] shadow-lg">
+                                <p className="mb-1 text-[#8b949e]">{label}</p>
+                                <p>{payload[0].value} h <span className="text-[#8b949e]">Focused</span></p>
+                            </div>
+                        ) : null}
                         formatter={(value) => [`${value} h`, "Focused"]}
                     />
                     <Area

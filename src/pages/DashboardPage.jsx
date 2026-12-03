@@ -125,6 +125,52 @@ function Icon({ name, size = 18 }) {
     );
 }
 
+const focusRingClass =
+    "focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#7ee787] focus-visible:outline-offset-[3px]";
+const interactiveFocusClass = `${focusRingClass} focus-visible:rounded-[4px]`;
+const baseButtonClass = `cursor-pointer disabled:cursor-not-allowed enabled:hover:brightness-[1.08] enabled:active:brightness-90 disabled:opacity-[0.48] text-inherit ${interactiveFocusClass}`;
+const baseLinkClass = `cursor-pointer text-inherit no-underline hover:brightness-[1.14] active:brightness-90 ${interactiveFocusClass}`;
+const actionBtnCore = `${baseButtonClass} inline-flex items-center justify-center gap-2 rounded-[6px] font-semibold transition-[background,border-color,color,transform] duration-150 motion-reduce:transition-none enabled:active:translate-y-[1px] disabled:opacity-[0.55]`;
+const primaryBtnBase = `${actionBtnCore} border border-[#318541] bg-[#238636] text-white enabled:hover:bg-[#2ea043] enabled:hover:border-[#43a657]`;
+const primaryBtnClass = `${primaryBtnBase} min-h-[40px] px-[14px] text-[12px]`;
+const secondaryBtnBase = `${actionBtnCore} text-[#e6edf3] bg-[#20262e] border border-[#39414a] enabled:hover:bg-[#292f37] enabled:hover:border-[#505a65]`;
+const secondaryBtnClass = `${secondaryBtnBase} min-h-[40px] px-[14px] text-[12px]`;
+const textBtnClass = `${baseButtonClass} inline-flex gap-[5px] items-center border-0 bg-transparent text-[#9aa4af] text-[11px] transition-colors duration-150 motion-reduce:transition-none enabled:hover:text-[#7ee787] [&_svg]:text-current`;
+const iconBtnBase = `${baseButtonClass} inline-grid place-items-center border border-[#353d46] rounded-[6px] bg-transparent text-[#9aa4af] leading-none transition-[color,background,border-color] duration-150 motion-reduce:transition-none enabled:hover:text-[#e6edf3] enabled:hover:bg-[#21262d] enabled:hover:border-[#525d68] disabled:opacity-[0.38] max-[560px]:w-[44px] max-[560px]:h-[44px]`;
+const iconBtnClass = `${iconBtnBase} w-[33px] h-[33px] text-[22px]`;
+const panelOverlineClass = "m-0 text-[#8d999f] text-[9px] font-semibold tracking-[0.09em]";
+const sectionNoteClass = "mt-1 mb-0 text-[#9aa4af] text-[11px]";
+const patternCardClass =
+    "min-w-0 min-h-[171px] p-4 border border-[#2b323a] rounded-[8px] bg-[#12181f] max-[560px]:min-h-[168px]";
+const reportPanelClass =
+    "min-w-0 p-[19px] pb-4 bg-[#161b22] border border-[#2b323a] rounded-[8px] max-[760px]:p-[15px] max-[560px]:p-4";
+const editedBadgeClass =
+    "py-[3px] px-[6px] border border-[#4a4a38] rounded-[4px] text-[#d7c982] text-[9px] whitespace-nowrap";
+const loaderClass =
+    "w-[18px] h-[18px] border-2 border-[#38423d] border-t-[#3fb950] rounded-full animate-spin [animation-duration:0.8s] motion-reduce:[animation-duration:0.01ms] motion-reduce:[animation-iteration-count:1]";
+const textareaClass =
+    "w-full border border-[#39434d] rounded-[6px] bg-[#0c1117] text-[#e6edf3] outline-none transition-[border,box-shadow] duration-150 motion-reduce:transition-none min-h-[68px] py-[10px] px-[11px] resize-y text-[11px] leading-[1.55] placeholder:text-[#737d87] focus:border-[#4c9857] focus:shadow-[0_0_0_2px_rgba(63,185,80,0.13)] focus-visible:rounded-[4px]";
+const timeInputClass =
+    "w-full h-9 mt-[7px] px-2 block border border-[#39434d] rounded-[6px] bg-[#0c1117] text-[#e6edf3] text-[11px] [color-scheme:dark] outline-none transition-[border,box-shadow] duration-150 motion-reduce:transition-none focus:border-[#4c9857] focus:shadow-[0_0_0_2px_rgba(63,185,80,0.13)] focus-visible:rounded-[4px] max-[560px]:px-[5px] max-[560px]:text-[10px]";
+
+const HEAT_CELL_LEVELS = {
+    "no-entry": "bg-transparent border-[#30363d] max-[560px]:before:border-[#30363d] max-[560px]:before:bg-transparent",
+    "recorded-zero":
+        "bg-[#161b22] border-[#20262d] max-[560px]:before:border-[#20262d] max-[560px]:before:bg-[#161b22]",
+    1: "bg-[#0e4429] border-[#0e4429] max-[560px]:before:border-[#0e4429] max-[560px]:before:bg-[#0e4429]",
+    2: "bg-[#006d32] border-[#006d32] max-[560px]:before:border-[#006d32] max-[560px]:before:bg-[#006d32]",
+    3: "bg-[#26a641] border-[#26a641] max-[560px]:before:border-[#26a641] max-[560px]:before:bg-[#26a641]",
+    4: "bg-[#39d353] border-[#39d353] max-[560px]:before:border-[#39d353] max-[560px]:before:bg-[#39d353]",
+};
+
+const LEGEND_CELL_LEVELS = {
+    0: "bg-transparent border-[#30363d]",
+    1: "bg-[#0e4429] border-[#0e4429]",
+    2: "bg-[#006d32] border-[#006d32]",
+    3: "bg-[#26a641] border-[#26a641]",
+    4: "bg-[#39d353] border-[#39d353]",
+};
+
 function Auth({ onAuth }) {
     const [mode, setMode] = useState("register");
     const [email, setEmail] = useState("");
@@ -144,19 +190,28 @@ function Auth({ onAuth }) {
             setBusy(false);
         }
     };
+    const authInputClass =
+        "w-full h-[39px] mt-[7px] px-[10px] border border-[#39434d] rounded-[6px] bg-[#0c1117] text-[#e6edf3] text-[12px] outline-none transition-[border,box-shadow] duration-150 motion-reduce:transition-none placeholder:text-[#737d87] focus:border-[#4c9857] focus:shadow-[0_0_0_2px_rgba(63,185,80,0.13)] focus-visible:rounded-[4px]";
     return (
-        <div className="auth-wrap">
-            <header className="auth-header">
-                <span className="auth-wordmark">daymark</span>
+        <div className="min-h-screen py-7 px-5 flex flex-col items-center justify-center bg-[#0d1117]">
+            <header className="w-[min(100%,386px)] px-[29px]">
+                <span className="block mb-[10px] text-[#e6edf3] text-[20px] font-[650] tracking-[-0.055em]">
+                    daymark
+                </span>
             </header>
-            <main className="auth-panel">
-                <p className="kicker">A PRIVATE RECORD</p>
-                <h1>{mode === "register" ? "Make room for the truth." : "Welcome back."}</h1>
-                <p className="auth-sub">A quiet place to keep track of where your days go.</p>
-                <form className="auth-form" onSubmit={submit}>
-                    <label>
+            <main className="w-[min(100%,386px)] pt-[30px] px-[29px] pb-6 border border-[#303840] rounded-[9px] bg-[#151b22]">
+                <p className="m-0 text-[#a3adaf] text-[10px] font-semibold tracking-[0.09em]">A PRIVATE RECORD</p>
+                <h1 className="mt-[9px] mb-[7px] text-[27px] leading-[1.15] font-[560] tracking-[-0.052em]">
+                    {mode === "register" ? "Make room for the truth." : "Welcome back."}
+                </h1>
+                <p className="mt-0 mb-[23px] text-[#9aa4af] text-[12px] leading-[1.55]">
+                    A quiet place to keep track of where your days go.
+                </p>
+                <form className="grid gap-[14px]" onSubmit={submit}>
+                    <label className="cursor-pointer block text-[#d1d8df] text-[11px] font-[520]">
                         Email address
                         <input
+                            className={authInputClass}
                             type="email"
                             autoComplete="email"
                             value={email}
@@ -164,9 +219,10 @@ function Auth({ onAuth }) {
                             required
                         />
                     </label>
-                    <label>
+                    <label className="cursor-pointer block text-[#d1d8df] text-[11px] font-[520]">
                         Password
                         <input
+                            className={authInputClass}
                             type="password"
                             autoComplete={mode === "register" ? "new-password" : "current-password"}
                             minLength={mode === "register" ? 10 : 1}
@@ -174,23 +230,23 @@ function Auth({ onAuth }) {
                             onChange={(event) => setPassword(event.target.value)}
                             required
                         />
-                        <small>
+                        <small className="block mt-[5px] text-[#9aa4af] text-[10px] font-normal">
                             {mode === "register" ? "Use at least 10 characters." : "Your password stays private."}
                         </small>
                     </label>
                     {error && (
-                        <p className="form-error" role="alert">
+                        <p className="mt-[11px] mb-0 text-[#ff938a] text-[11px]" role="alert">
                             {error}
                         </p>
                     )}
-                    <button className="primary-btn auth-submit" type="submit" disabled={busy}>
+                    <button className={`${primaryBtnClass} w-full mt-[2px]`} type="submit" disabled={busy}>
                         {busy ? "Please wait…" : mode === "register" ? "Create your account" : "Sign in"}
                     </button>
                 </form>
-                <p className="auth-switch">
+                <p className="my-4 text-[#9aa4af] text-[10px] text-center">
                     {mode === "register" ? "Already have an account?" : "New to Daymark?"}{" "}
                     <button
-                        className="text-btn"
+                        className={`${textBtnClass} text-[#8fdb9a] text-[10px]`}
                         onClick={() => {
                             setMode(mode === "register" ? "login" : "register");
                             setError("");
@@ -199,13 +255,13 @@ function Auth({ onAuth }) {
                         {mode === "register" ? "Sign in" : "Create an account"}
                     </button>
                 </p>
-                <div className="privacy-note">
+                <div className="min-h-[36px] flex items-center justify-center gap-[7px] border-t border-[#2d343c] text-[#9aa4af] text-[10px] [&_svg]:text-[#a0aaa8]">
                     <Icon name="lock" size={15} />
                     <span>Your entries are tied to your account.</span>
                 </div>
             </main>
-            <footer className="auth-foot">
-                DAYMARK <span>·</span> A record of your own making
+            <footer className="mt-[23px] text-[#838d98] text-[9px] tracking-[0.06em]">
+                DAYMARK <span className="mx-[5px] text-[#3fb950]">·</span> A record of your own making
             </footer>
         </div>
     );
@@ -244,9 +300,13 @@ function Heatmap({ year, records, onSelect }) {
         });
     }, [weeks]);
     return (
-        <div className="heatmap-scroll" role="group" aria-label={`${year} daily focused work heatmap`}>
-            <div className="heatmap-layout">
-                <div className="weekday-labels">
+        <div
+            className="w-full overflow-x-auto pt-[2px] [scrollbar-color:#3a434b_transparent] [scrollbar-width:thin]"
+            role="group"
+            aria-label={`${year} daily focused work heatmap`}
+        >
+            <div className="flex min-w-[783px] gap-[7px] min-[1200px]:min-w-0 min-[1200px]:gap-2 max-[560px]:min-w-[2380px] max-[560px]:gap-0">
+                <div className="w-6 h-[113px] pt-4 shrink-0 grow-0 basis-6 grid grid-rows-[repeat(7,12px)] gap-y-1 text-[#838d98] text-[9px] leading-3 min-[1200px]:h-[115px] min-[1200px]:grid-rows-[repeat(7,13px)] max-[560px]:h-[320px] max-[560px]:pt-[14px] max-[560px]:grid-rows-[repeat(7,44px)] max-[560px]:gap-y-0">
                     <span></span>
                     <span>Mon</span>
                     <span></span>
@@ -255,29 +315,36 @@ function Heatmap({ year, records, onSelect }) {
                     <span>Fri</span>
                     <span></span>
                 </div>
-                <div className="heatmap-content">
-                    <div className="month-labels">
+                <div className="min-w-0 flex-1">
+                    <div className="h-[14px] grid grid-cols-[repeat(53,minmax(0,1fr))] gap-[3px] text-[#9aa4af] text-[9px] leading-3 min-[1200px]:gap-1 max-[560px]:gap-0 max-[560px]:h-[23px] max-[560px]:text-[9px]">
                         {monthLabels.map((month, index) => (
-                            <span key={index}>{month}</span>
+                            <span className="whitespace-nowrap" key={index}>
+                                {month}
+                            </span>
                         ))}
                     </div>
-                    <div className="heatmap-grid">
+                    <div className="grid grid-flow-col grid-cols-[repeat(53,minmax(0,1fr))] gap-[3px] min-[1200px]:gap-1 max-[560px]:gap-0">
                         {weeks.map((week, wi) => (
-                            <div className="heat-week" key={wi}>
+                            <div
+                                className="grid grid-rows-[repeat(7,12px)] gap-1 min-[1200px]:grid-rows-[repeat(7,13px)] min-[1200px]:gap-y-1 max-[560px]:grid-rows-[repeat(7,44px)] max-[560px]:gap-y-0"
+                                key={wi}
+                            >
                                 {week.map((day, di) => {
                                     if (!day)
                                         return (
                                             <span
-                                                className="heat-cell heat-gap"
+                                                className="w-3 h-3 p-0 block invisible border-0 min-[1200px]:w-[13px] min-[1200px]:h-[13px]"
                                                 key={`gap-${wi}-${di}`}
                                                 aria-hidden="true"
                                             />
                                         );
                                     const hours = Number(day.record?.focusedHours || 0);
                                     const level = hours === 0 ? 0 : hours < 2 ? 1 : hours < 4 ? 2 : hours < 6 ? 3 : 4;
+                                    const levelKey =
+                                        level === 0 ? (day.record ? "recorded-zero" : "no-entry") : level;
                                     return (
                                         <button
-                                            className={`heat-cell level-${level} ${hours === 0 ? (day.record ? "recorded-zero" : "no-entry") : ""}`}
+                                            className={`${baseButtonClass} w-3 min-w-[12px] h-3 p-0 block border rounded-[2px] transition-[border-color,transform] duration-100 motion-reduce:transition-none hover:border-[#a7f3b0] hover:scale-[1.16] hover:z-[1] min-[1200px]:w-[13px] min-[1200px]:min-w-[13px] min-[1200px]:h-[13px] max-[560px]:w-[44px] max-[560px]:min-w-[44px] max-[560px]:h-[44px] max-[560px]:grid max-[560px]:place-items-center max-[560px]:border-transparent max-[560px]:bg-transparent max-[560px]:transform-none max-[560px]:hover:scale-100 max-[560px]:hover:border-transparent max-[560px]:hover:bg-[#1d2b21] max-[560px]:before:content-[''] max-[560px]:before:w-3 max-[560px]:before:h-3 max-[560px]:before:block max-[560px]:before:border max-[560px]:before:rounded-[2px] ${HEAT_CELL_LEVELS[levelKey]}`}
                                             key={day.key}
                                             onClick={() => onSelect(day.key)}
                                             aria-label={`${dateLabel(day.key, { month: "long", day: "numeric", year: "numeric" })}: ${day.record ? `${hours} focused hours` : "no entry"}`}
@@ -290,16 +357,23 @@ function Heatmap({ year, records, onSelect }) {
                     </div>
                 </div>
             </div>
-            <div className="heatmap-foot">
+            <div className="flex justify-between items-center pt-[14px] pl-[31px] text-[#9aa4af] text-[10px]">
                 <span>{records.length ? `${records.length} days recorded` : "No days recorded yet"}</span>
-                <div className="legend">
-                    <span>No entry</span>
-                    <span className="heat-cell level-0 no-entry" aria-hidden="true" />
+                <div className="flex items-center gap-1">
+                    <span className="mr-[3px]">No entry</span>
+                    <span
+                        className={`w-[10px] h-[10px] p-0 block border rounded-[2px] ${LEGEND_CELL_LEVELS[0]}`}
+                        aria-hidden="true"
+                    />
                     <span>0 h</span>
                     {[1, 2, 3, 4].map((level) => (
-                        <span key={level} className={`heat-cell level-${level}`} aria-hidden="true" />
+                        <span
+                            key={level}
+                            className={`w-[10px] h-[10px] p-0 block border rounded-[2px] ${LEGEND_CELL_LEVELS[level]}`}
+                            aria-hidden="true"
+                        />
                     ))}
-                    <span>More</span>
+                    <span className="ml-[3px]">More</span>
                 </div>
             </div>
         </div>
@@ -308,13 +382,13 @@ function Heatmap({ year, records, onSelect }) {
 
 function Metric({ label, value, detail, suffix }) {
     return (
-        <div className="metric">
-            <span className="metric-label">{label}</span>
-            <div className="metric-value">
+        <div className="group min-h-[76px] py-[1px] px-[18px] border-r border-[#292f37] flex flex-col items-start first:pl-0 last:border-r-0 max-[560px]:min-h-[66px] max-[560px]:py-0 max-[560px]:px-3 max-[560px]:[&:nth-child(2)]:border-r-0 max-[560px]:[&:nth-child(3)]:pl-0">
+            <span className="text-[#9aa4af] text-[10px]">{label}</span>
+            <div className="mt-2 mb-[1px] text-[#e6edf3] group-first:text-[#7ee787] text-[23px] leading-none font-[550] tracking-[-0.04em] max-[560px]:mt-[6px] max-[560px]:text-[21px]">
                 {value}
-                <span>{suffix}</span>
+                <span className="ml-[3px] text-[#9aa4af] text-[12px] font-[450] tracking-normal">{suffix}</span>
             </div>
-            <span className="metric-detail">{detail}</span>
+            <span className="text-[#838d98] text-[10px]">{detail}</span>
         </div>
     );
 }
@@ -340,6 +414,9 @@ function App() {
     const [goalSaving, setGoalSaving] = useState(false);
     const [goalError, setGoalError] = useState("");
     const openerRef = useRef(null);
+    const recordDialogRef = useRef(null);
+    const timerDialogRef = useRef(null);
+    const timerInlineRef = useRef(null);
 
     useEffect(() => {
         api("/auth/me")
@@ -387,8 +464,7 @@ function App() {
     }, [timerRunning]);
     useEffect(() => {
         if (!selectedDate) return undefined;
-        const dialogSelector = timerOpen ? ".timer-dialog" : ".record-dialog";
-        const dialog = document.querySelector(dialogSelector);
+        const dialog = timerOpen ? timerDialogRef.current : recordDialogRef.current;
         dialog?.querySelector("h2")?.focus();
         const onKey = (event) => {
             if (event.key === "Escape") {
@@ -604,36 +680,47 @@ function App() {
 
     if (!authReady)
         return (
-            <main className="loading-page">
-                <div className="loader" aria-label="Loading account" />
+            <main className="min-h-screen flex flex-col items-center justify-center gap-3 text-[#9aa4af] text-[11px]">
+                <div className={loaderClass} aria-label="Loading account" />
                 <span>Opening your journal</span>
             </main>
         );
     if (!user) return <Auth onAuth={setUser} />;
 
+    const navLinkBase = `${baseLinkClass} relative inline-flex items-center gap-2 text-[12px] transition-colors duration-150 motion-reduce:transition-none hover:text-[#e6edf3] max-[760px]:text-[0px] max-[760px]:gap-0 max-[760px]:[&_svg]:w-[17px] max-[760px]:[&_svg]:h-[17px]`;
+    const activeNavLink = `${navLinkBase} text-[#e6edf3] after:content-[''] after:absolute after:bottom-[-1px] after:left-0 after:right-0 after:h-[2px] after:bg-[#3fb950] max-[760px]:after:left-[-5px] max-[760px]:after:right-[-5px]`;
+    const inactiveNavLink = `${navLinkBase} text-[#9aa4af]`;
+
     return (
-        <div className="app-shell">
-            <header className="topbar">
-                <a className="brand" href="#overview" aria-label="Daymark home">
+        <div className="min-h-screen">
+            <header className="h-16 border-b border-[#242a31] flex items-center px-[max(28px,calc((100vw-1120px)/2))] gap-[49px] bg-[#0d1117]/[0.96] max-[760px]:h-[59px] max-[760px]:px-[19px] max-[760px]:gap-6 max-[560px]:px-[14px] max-[560px]:gap-[14px] max-[370px]:gap-[10px]">
+                <a
+                    className={`${baseLinkClass} inline-flex items-center gap-[9px] text-[16px] font-[650] tracking-[-0.04em] max-[560px]:gap-[6px] max-[560px]:text-[14px]`}
+                    href="#overview"
+                    aria-label="Daymark home"
+                >
                     <span>daymark</span>
                 </a>
-                <nav className="top-nav" aria-label="Main navigation">
-                    <a href="#overview" className="nav-link active">
+                <nav
+                    className="flex self-stretch gap-[27px] max-[760px]:gap-[17px] max-[560px]:gap-[13px] max-[370px]:gap-[9px]"
+                    aria-label="Main navigation"
+                >
+                    <a href="#overview" className={activeNavLink}>
                         <Icon name="chart" size={16} />
                         Overview
                     </a>
-                    <a href="#calendar" className="nav-link">
+                    <a href="#calendar" className={inactiveNavLink}>
                         <Icon name="calendar" size={16} />
                         Calendar
                     </a>
-                    <a href="#reflection" className="nav-link">
+                    <a href="#reflection" className={inactiveNavLink}>
                         <Icon name="book" size={16} />
                         Journal
                     </a>
                 </nav>
-                <div className="top-actions">
+                <div className="flex items-center gap-[15px] ml-auto max-[560px]:gap-[7px] max-[370px]:ml-auto">
                     <button
-                        className="timer-button"
+                        className={`${baseButtonClass} min-h-[36px] px-3 inline-flex gap-2 items-center border border-[#30363d] rounded-[6px] bg-transparent text-[#e6edf3] text-[12px] transition-[background,border] duration-150 motion-reduce:transition-none hover:bg-[#21262d] hover:border-[#4a555f] [&_svg]:text-[#7ee787] max-[560px]:w-[44px] max-[560px]:min-w-[44px] max-[560px]:min-h-[44px] max-[560px]:p-0 max-[560px]:justify-center`}
                         aria-label="Open focus timer"
                         onClick={() => {
                             setSelectedDate(previousKey);
@@ -642,50 +729,66 @@ function App() {
                         }}
                     >
                         <Icon name="timer" size={16} />
-                        <span>Focus timer</span>
+                        <span className="max-[560px]:hidden">Focus timer</span>
                     </button>
                     <button
-                        className="user-menu"
+                        className={`${baseButtonClass} flex items-center gap-2 p-[2px] border-0 bg-transparent text-[#9aa4af] text-[11px] hover:text-[#e6edf3] max-[560px]:min-w-[44px] max-[560px]:min-h-[44px] max-[560px]:justify-center`}
                         onClick={logout}
                         aria-label={`Sign out ${user.email}`}
                         title={`Sign out ${user.email}`}
                     >
-                        <span className="user-initial">{user.email?.[0]?.toUpperCase() || "Y"}</span>
-                        <span className="signout-label">Sign out</span>
+                        <span className="w-[27px] h-[27px] grid place-items-center text-[#c6ebcd] bg-[#25382b] border border-[#3b5942] rounded-full text-[11px]">
+                            {user.email?.[0]?.toUpperCase() || "Y"}
+                        </span>
+                        <span className="max-[560px]:hidden">Sign out</span>
                     </button>
                 </div>
             </header>
-            <main id="overview" className="main-content">
-                <section className="page-intro">
+            <main
+                id="overview"
+                className="w-[min(calc(100%-56px),1030px)] mx-auto max-[760px]:w-[calc(100%-38px)] max-[560px]:w-[calc(100%-30px)]"
+            >
+                <section className="flex justify-between items-end pt-11 pb-[31px] max-[560px]:pt-[34px] max-[560px]:pb-[25px] max-[560px]:items-start max-[560px]:gap-3">
                     <div>
-                        <p className="date-overline">
-                            YOUR PERSONAL RECORD <span>·</span>{" "}
+                        <p className="m-0 text-[#9aa4af] text-[10px] font-semibold tracking-[0.09em] max-[560px]:text-[8px] max-[370px]:tracking-[0.03em]">
+                            YOUR PERSONAL RECORD <span className="px-[5px] text-[#3fb950]">·</span>{" "}
                             {dateLabel(todayKey, { month: "long", day: "numeric", year: "numeric" })}
                         </p>
-                        <h1>A day at a time.</h1>
-                        <p className="intro-copy">The useful record is the honest one.</p>
+                        <h1 className="mt-[13px] mb-[6px] mx-0 text-[clamp(30px,4vw,39px)] leading-[1.15] font-[560] tracking-[-0.052em] max-[560px]:text-[29px] max-[370px]:text-[27px]">
+                            A day at a time.
+                        </h1>
+                        <p className="m-0 text-[#9aa4af] text-[13px] max-[560px]:max-w-[190px] max-[560px]:text-[11px]">
+                            The useful record is the honest one.
+                        </p>
                     </div>
                     <button
-                        className="primary-btn log-button"
+                        className={`${primaryBtnBase} min-w-[142px] min-h-[41px] px-[14px] text-[12px] max-[560px]:min-w-[44px] max-[560px]:w-[44px] max-[560px]:min-h-[44px] max-[560px]:p-0 max-[560px]:mt-[23px]`}
                         aria-label="Log yesterday"
                         onClick={() => openRecord(previousKey)}
                     >
                         <Icon name="plus" size={17} />
-                        <span>Log yesterday</span>
+                        <span className="max-[560px]:hidden">Log yesterday</span>
                     </button>
                 </section>
-                <section className="year-section" aria-labelledby="year-heading">
-                    <div className="section-head">
+                <section
+                    className="pt-[21px] pb-[17px] border-t border-b border-[#292f37] max-[560px]:pt-[17px]"
+                    aria-labelledby="year-heading"
+                >
+                    <div className="flex justify-between items-center gap-[18px] mb-5 max-[560px]:items-start">
                         <div>
-                            <div className="section-title">
-                                <h2 id="year-heading">Your year</h2>
-                                <span className="year-tag">{year}</span>
+                            <div className="flex items-center gap-[10px]">
+                                <h2 id="year-heading" className="m-0 text-[16px] leading-[1.4] font-[570] tracking-[-0.02em]">
+                                    Your year
+                                </h2>
+                                <span className="inline-flex items-center h-5 px-[7px] border border-[#303943] rounded-[4px] text-[#9aa4af] text-[10px]">
+                                    {year}
+                                </span>
                             </div>
-                            <p className="section-note">A square for every day. Dark days count too.</p>
+                            <p className={sectionNoteClass}>A square for every day. Dark days count too.</p>
                         </div>
-                        <div className="year-controls">
+                        <div className="flex items-center gap-[11px] text-[#9aa4af] text-[11px] max-[560px]:gap-[7px]">
                             <button
-                                className="icon-button"
+                                className={iconBtnClass}
                                 aria-label="Previous year"
                                 onClick={() => setYear((value) => value - 1)}
                             >
@@ -693,7 +796,7 @@ function App() {
                             </button>
                             <span>{year}</span>
                             <button
-                                className="icon-button"
+                                className={iconBtnClass}
                                 aria-label="Next year"
                                 disabled={year >= today.getFullYear()}
                                 onClick={() => setYear((value) => Math.min(today.getFullYear(), value + 1))}
@@ -703,22 +806,25 @@ function App() {
                         </div>
                     </div>
                     {recordsError ? (
-                        <div className="state-box error-state">
-                            <p>{recordsError}</p>
-                            <button className="secondary-btn" onClick={refreshRecords}>
+                        <div className="min-h-[120px] flex flex-col justify-center items-center gap-3 text-[#ff938a]">
+                            <p className="m-0">{recordsError}</p>
+                            <button className={secondaryBtnClass} onClick={refreshRecords}>
                                 Try again
                             </button>
                         </div>
                     ) : recordsLoading ? (
-                        <div className="state-box loading-state">
-                            <div className="loader" />
+                        <div className="min-h-[120px] flex justify-center items-center gap-3 text-[#9aa4af] text-[12px]">
+                            <div className={loaderClass} />
                             <span>Loading your year</span>
                         </div>
                     ) : (
                         <Heatmap year={year} records={yearRecords} onSelect={openRecord} />
                     )}
                 </section>
-                <section className="metrics-strip" aria-label="Yearly summary">
+                <section
+                    className="grid grid-cols-4 pt-[21px] pb-6 border-b border-[#292f37] max-[560px]:grid-cols-2 max-[560px]:py-[14px] max-[560px]:gap-y-[15px]"
+                    aria-label="Yearly summary"
+                >
                     <Metric
                         label="Focused hours"
                         value={totalHours.toFixed(1)}
@@ -739,19 +845,24 @@ function App() {
                     />
                     <Metric label="Records" value={yearRecords.length} detail="No days hidden" />
                 </section>
-                <div className="lower-grid">
-                    <section className="report-panel" id="reports">
-                        <div className="panel-heading">
+                <div className="grid grid-cols-[minmax(0,1.65fr)_minmax(250px,1fr)] gap-[18px] pt-[26px] pb-[30px] max-[760px]:grid-cols-[minmax(0,1.35fr)_minmax(215px,1fr)] max-[760px]:gap-3 max-[560px]:grid-cols-1 max-[560px]:pt-[19px] max-[560px]:pb-[23px]">
+                    <section className={reportPanelClass} id="reports">
+                        <div className="min-h-[38px] flex justify-between items-center gap-3">
                             <div>
-                                <p className="panel-overline">THE LONG VIEW</p>
-                                <h2>Hours, month by month</h2>
+                                <p className={panelOverlineClass}>THE LONG VIEW</p>
+                                <h2 className="mt-1 mb-0 text-[14px] leading-[1.4] font-[570] tracking-[-0.02em]">
+                                    Hours, month by month
+                                </h2>
                             </div>
-                            <span className="panel-unit">FOCUSED HOURS</span>
+                            <span className="text-[#838d98] text-[9px] tracking-[0.06em]">FOCUSED HOURS</span>
                         </div>
                         {yearRecords.length ? (
                             <Suspense
                                 fallback={
-                                    <div className="chart-loading" role="status">
+                                    <div
+                                        className="h-[192px] grid place-items-center text-[#9aa4af] text-[10px]"
+                                        role="status"
+                                    >
                                         Opening the monthly report…
                                     </div>
                                 }
@@ -759,26 +870,33 @@ function App() {
                                 <MonthlyChart data={monthStats} />
                             </Suspense>
                         ) : (
-                            <div className="chart-empty">
-                                <span className="empty-mark">
+                            <div className="h-[190px] flex flex-col items-center justify-center text-[#9aa4af] text-center">
+                                <span className="grid place-items-center w-[37px] h-[37px] text-[#9aa4af] bg-[#20262e] rounded-[9px]">
                                     <Icon name="chart" size={20} />
                                 </span>
-                                <p>Your monthly pattern will appear here.</p>
-                                <span>Add a daily record to begin.</span>
+                                <p className="mt-3 mb-[3px] text-[#c8d0d8] text-[12px]">
+                                    Your monthly pattern will appear here.
+                                </p>
+                                <span className="text-[10px] text-[#9aa4af]">Add a daily record to begin.</span>
                             </div>
                         )}
                     </section>
-                    <section className="habit-panel">
-                        <div className="panel-heading">
+                    <section className={reportPanelClass}>
+                        <div className="min-h-[38px] flex justify-between items-center gap-3">
                             <div>
-                                <p className="panel-overline">SMALL PROMISES</p>
-                                <h2>This month</h2>
+                                <p className={panelOverlineClass}>SMALL PROMISES</p>
+                                <h2 className="mt-1 mb-0 text-[14px] leading-[1.4] font-[570] tracking-[-0.02em]">
+                                    This month
+                                </h2>
                             </div>
-                            <a href="#calendar" className="quiet-link">
+                            <a
+                                href="#calendar"
+                                className={`${baseLinkClass} inline-flex gap-[5px] items-center border-0 bg-transparent text-[#9aa4af] text-[11px] transition-colors duration-150 motion-reduce:transition-none hover:text-[#7ee787] [&_svg]:text-current`}
+                            >
                                 See days <Icon name="arrow" size={14} />
                             </a>
                         </div>
-                        <div className="habit-rows">
+                        <div className="grid gap-5 pt-[27px] pb-[22px] max-[560px]:py-5 max-[560px]:pb-4">
                             {[
                                 ["attendance", "College"],
                                 ["exercise", "Exercise"],
@@ -786,47 +904,57 @@ function App() {
                             ].map(([key, label]) => {
                                 const value = habitPercent(key);
                                 return (
-                                    <div className="habit-row" key={key}>
+                                    <div
+                                        className="grid grid-cols-[70px_1fr_31px] gap-[10px] items-center text-[11px] text-[#cbd2d9]"
+                                        key={key}
+                                    >
                                         <span>{label}</span>
-                                        <div className="habit-track">
-                                            <span style={{ width: `${value ?? 0}%` }} />
+                                        <div className="h-[5px] overflow-hidden rounded-[4px] bg-[#2c333b]">
+                                            <span
+                                                className={`block h-full w-[${value ?? 0}%] rounded-[inherit] bg-[#3fb950] transition-[width] duration-[250ms] motion-reduce:transition-none`}
+                                            />
                                         </div>
-                                        <strong>{value === null ? "–" : `${value}%`}</strong>
+                                        <strong className="text-[#9aa4af] text-[10px] font-medium text-right">
+                                            {value === null ? "–" : `${value}%`}
+                                        </strong>
                                     </div>
                                 );
                             })}
                         </div>
-                        <p className="habit-caption">
+                        <p className="m-0 pt-3 border-t border-[#2b323a] text-[#838d98] text-[10px] leading-[1.5]">
                             {habitTotal
                                 ? `Based on ${habitTotal} ${habitTotal === 1 ? "recorded day" : "recorded days"} this month.`
                                 : "Your entries set the pattern. No targets assumed."}
                         </p>
-                        <div className="goal-box">
-                            <div className="goal-top">
+                        <div className="mt-[14px] pt-[14px] border-t border-[#2b323a]">
+                            <div className="flex justify-between gap-2 items-center text-[#cbd2d9] text-[10px]">
                                 <span>Focused hours goal</span>
                                 {monthGoal && (
-                                    <strong>
+                                    <strong className="text-[#7ee787] text-[10px] font-[550] tabular-nums">
                                         {thisMonthHours.toFixed(1)} / {monthGoal.focusedHours} h
                                     </strong>
                                 )}
                             </div>
                             {monthGoal ? (
                                 <div
-                                    className="goal-progress"
+                                    className="h-[5px] mt-[9px] overflow-hidden rounded-[5px] bg-[#2c333b]"
                                     role="progressbar"
                                     aria-label="Monthly focused hours goal progress"
                                     aria-valuenow={goalProgress}
                                     aria-valuemin="0"
                                     aria-valuemax="100"
                                 >
-                                    <span style={{ width: `${goalProgress}%` }} />
+                                    <span className={`block h-full w-[${goalProgress}%] rounded-[inherit] bg-[#3fb950]`} />
                                 </div>
                             ) : (
-                                <p className="goal-prompt">Choose a target that fits this month.</p>
+                                <p className="my-2 text-[#9aa4af] text-[10px]">Choose a target that fits this month.</p>
                             )}
-                            <form className="goal-form" onSubmit={saveGoal}>
-                                <label htmlFor="month-goal">Monthly hours</label>
+                            <form className="mt-[10px] flex items-center gap-[7px]" onSubmit={saveGoal}>
+                                <label className="cursor-pointer text-[#9aa4af] text-[9px]" htmlFor="month-goal">
+                                    Monthly hours
+                                </label>
                                 <input
+                                    className={`w-[62px] h-[30px] px-[6px] border border-[#39434d] rounded-[5px] bg-[#0c1117] text-[#e6edf3] text-[10px] placeholder:text-[#737d87] ${interactiveFocusClass}`}
                                     id="month-goal"
                                     type="number"
                                     min="1"
@@ -837,35 +965,44 @@ function App() {
                                     placeholder="Hours"
                                     required
                                 />
-                                <button type="submit" disabled={goalSaving}>
+                                <button
+                                    className={`${baseButtonClass} min-h-[30px] px-2 border border-[#3f5545] rounded-[5px] bg-[#202a23] text-[#c5efcc] text-[9px] enabled:hover:bg-[#293c2d] enabled:hover:border-[#578360] max-[560px]:min-h-[40px]`}
+                                    type="submit"
+                                    disabled={goalSaving}
+                                >
                                     {goalSaving ? "Saving…" : monthGoal ? "Update" : "Set goal"}
                                 </button>
                             </form>
                             {goalError && (
-                                <p className="form-error" role="alert">
+                                <p className="mt-[11px] mb-0 text-[#ff938a] text-[9px]" role="alert">
                                     {goalError}
                                 </p>
                             )}
                         </div>
                     </section>
                 </div>
-                <section className="patterns-section">
-                    <section className="pattern-card week-card">
-                        <p className="panel-overline">RECENT PACE</p>
-                        <h2>Last seven days</h2>
+                <section className="grid grid-cols-[1.15fr_1.15fr_0.9fr] gap-3 pb-[27px] max-[560px]:grid-cols-2">
+                    <section className={patternCardClass}>
+                        <p className={panelOverlineClass}>RECENT PACE</p>
+                        <h2 className="mt-[5px] mb-0 text-[12px] leading-[1.4] font-[570] tracking-[-0.02em]">
+                            Last seven days
+                        </h2>
                         {weeklyRecords.length ? (
                             <>
-                                <div className="week-stat">
-                                    <strong>
+                                <div className="mt-[14px] flex items-baseline gap-[9px]">
+                                    <strong className="text-[#7ee787] text-[21px] font-[540] tracking-[-0.04em]">
                                         {weeklyHours.toFixed(1)}
-                                        <span> h</span>
+                                        <span className="text-[#9aa4af] text-[11px]"> h</span>
                                     </strong>
-                                    <span>
+                                    <span className="text-[#9aa4af] text-[9px]">
                                         {weeklyRecords.filter((record) => Number(record.focusedHours) > 0).length} days
                                         with focus
                                     </span>
                                 </div>
-                                <div className="week-bars" aria-label="Daily hours for the past seven days">
+                                <div
+                                    className="h-[63px] mt-[5px] grid grid-cols-7 gap-2"
+                                    aria-label="Daily hours for the past seven days"
+                                >
                                     {Array.from({ length: 7 }, (_, index) => {
                                         const date = new Date(`${todayKey}T12:00:00`);
                                         date.setDate(date.getDate() - (6 - index));
@@ -873,20 +1010,18 @@ function App() {
                                         const hours = Number(record?.focusedHours || 0);
                                         return (
                                             <button
-                                                className="week-day"
+                                                className={`${baseButtonClass} group min-w-0 p-0 flex flex-col items-center gap-1 border-0 bg-transparent max-[560px]:min-h-[44px]`}
                                                 key={iso(date)}
                                                 onClick={() => openRecord(iso(date))}
                                                 aria-label={`${dateLabel(iso(date), { weekday: "long", month: "short", day: "numeric" })}: ${record ? `${hours} hours` : "no record"}`}
                                                 title={`${dateLabel(iso(date), { weekday: "short", day: "numeric" })}: ${hours}h`}
                                             >
-                                                <span className="week-bar-track">
+                                                <span className="w-full h-[47px] flex items-end justify-center border-b border-[#37404a]">
                                                     <i
-                                                        style={{
-                                                            height: `${Math.max(hours ? 7 : 3, Math.min(100, (hours / 8) * 100))}%`,
-                                                        }}
+                                                        className={`block min-h-[3px] w-[min(18px,70%)] rounded-t-[2px] bg-[#287c3a] group-hover:bg-[#7ee787] h-[${Math.round(Math.max(hours ? 7 : 3, Math.min(100, (hours / 8) * 100)))}%]`}
                                                     />
                                                 </span>
-                                                <small>
+                                                <small className="text-[#9aa4af] text-[8px]">
                                                     {new Intl.DateTimeFormat("en", { weekday: "narrow" }).format(date)}
                                                 </small>
                                             </button>
@@ -895,103 +1030,134 @@ function App() {
                                 </div>
                             </>
                         ) : (
-                            <p className="pattern-empty">Your recorded days will build this weekly view.</p>
+                            <p className="mt-6 mb-0 text-[#9aa4af] text-[10px] leading-[1.55]">
+                                Your recorded days will build this weekly view.
+                            </p>
                         )}
                     </section>
-                    <section className="pattern-card consistency-card">
-                        <p className="panel-overline">CONSISTENCY</p>
-                        <h2>Days with focused work</h2>
-                        <div className="consistency-rows">
+                    <section className={patternCardClass}>
+                        <p className={panelOverlineClass}>CONSISTENCY</p>
+                        <h2 className="mt-[5px] mb-0 text-[12px] leading-[1.4] font-[570] tracking-[-0.02em]">
+                            Days with focused work
+                        </h2>
+                        <div className="grid gap-4 mt-5">
                             {consistency.map(({ days, active, percent }) => (
-                                <div className="consistency-row" key={days}>
+                                <div
+                                    className="grid grid-cols-[48px_minmax(0,1fr)_42px] gap-2 items-center text-[#b9c2cc] text-[9px]"
+                                    key={days}
+                                >
                                     <span>{days} days</span>
-                                    <div className="consistency-track">
-                                        <span style={{ width: `${percent}%` }} />
+                                    <div className="h-[5px] rounded-[4px] bg-[#2c333b]">
+                                        <span className={`block h-full w-[${percent}%] rounded-[inherit] bg-[#318c42]`} />
                                     </div>
-                                    <strong>
+                                    <strong className="text-[#d8e0e7] text-[9px] text-right font-medium">
                                         {active}
-                                        <small> / {days}</small>
+                                        <small className="text-[#838d98] text-[8px]"> / {days}</small>
                                     </strong>
                                 </div>
                             ))}
                         </div>
-                        <p className="pattern-caption">Every calendar day stays in the denominator.</p>
+                        <p className="mt-4 mb-0 text-[#838d98] text-[9px] leading-[1.5]">
+                            Every calendar day stays in the denominator.
+                        </p>
                     </section>
-                    <section className="pattern-card sleep-card">
-                        <p className="panel-overline">REST & RHYTHM</p>
-                        <h2>Typical timing</h2>
-                        <div className="sleep-times">
-                            <div>
-                                <span>
+                    <section className={`${patternCardClass} max-[560px]:col-span-full max-[560px]:min-h-[125px]`}>
+                        <p className={panelOverlineClass}>REST & RHYTHM</p>
+                        <h2 className="mt-[5px] mb-0 text-[12px] leading-[1.4] font-[570] tracking-[-0.02em]">
+                            Typical timing
+                        </h2>
+                        <div className="grid gap-[13px] mt-[18px] max-[560px]:grid-cols-2 max-[560px]:mt-[15px]">
+                            <div className="flex items-center justify-between gap-2">
+                                <span className="flex items-center gap-[7px] text-[#c1cad2] text-[10px] [&_svg]:text-[#a6b8a8]">
                                     <Icon name="sun" size={15} />
                                     Wake-up
                                 </span>
-                                <strong>{typicalTime("wakeTime") || "–"}</strong>
+                                <strong className="text-[#e6edf3] text-[13px] tabular-nums font-medium">
+                                    {typicalTime("wakeTime") || "–"}
+                                </strong>
                             </div>
-                            <div>
-                                <span>
+                            <div className="flex items-center justify-between gap-2">
+                                <span className="flex items-center gap-[7px] text-[#c1cad2] text-[10px] [&_svg]:text-[#a6b8a8]">
                                     <Icon name="moon" size={15} />
                                     Sleep
                                 </span>
-                                <strong>{typicalTime("sleepTime") || "–"}</strong>
+                                <strong className="text-[#e6edf3] text-[13px] tabular-nums font-medium">
+                                    {typicalTime("sleepTime") || "–"}
+                                </strong>
                             </div>
                         </div>
-                        <p className="pattern-caption">Circular average from your last 30 recorded days.</p>
+                        <p className="mt-4 mb-0 text-[#838d98] text-[9px] leading-[1.5]">
+                            Circular average from your last 30 recorded days.
+                        </p>
                     </section>
                 </section>
-                <section className="retrospective-section" aria-labelledby="retrospective-title">
-                    <div className="section-head">
+                <section className="pt-[17px] pb-[27px] border-t border-[#292f37]" aria-labelledby="retrospective-title">
+                    <div className="flex justify-between items-center gap-[18px] mb-[14px] max-[560px]:items-start">
                         <div>
-                            <p className="panel-overline">A WIDER LENS</p>
-                            <h2 id="retrospective-title">Past 90 days</h2>
-                            <p className="section-note">
+                            <p className={panelOverlineClass}>A WIDER LENS</p>
+                            <h2
+                                id="retrospective-title"
+                                className="mt-1 mb-0 text-[16px] leading-[1.4] font-[570] tracking-[-0.02em]"
+                            >
+                                Past 90 days
+                            </h2>
+                            <p className={sectionNoteClass}>
                                 Through {dateLabel(todayKey, { month: "long", day: "numeric" })}. Unrecorded days remain
                                 part of the period.
                             </p>
                         </div>
                     </div>
-                    <div className="retrospective-grid">
-                        <section className="retrospective-summary">
-                            <p className="panel-overline">WORK & CONSISTENCY</p>
+                    <div className="grid grid-cols-[minmax(0,1.25fr)_minmax(250px,0.75fr)] gap-[13px] max-[560px]:grid-cols-1">
+                        <section className="min-w-0 p-4 border border-[#2b323a] rounded-[8px] bg-[#12181f]">
+                            <p className={panelOverlineClass}>WORK & CONSISTENCY</p>
                             {last90.length ? (
                                 <>
-                                    <div className="retrospective-stats">
-                                        <div>
-                                            <strong>
+                                    <div className="grid grid-cols-3 gap-[9px] pt-[18px] pb-[14px] max-[560px]:gap-1">
+                                        <div className="flex flex-col gap-1">
+                                            <strong className="text-[#7ee787] text-[22px] leading-none font-[540] tabular-nums tracking-[-0.04em] max-[560px]:text-[20px]">
                                                 {last90Hours.toFixed(1)}
-                                                <span> h</span>
+                                                <span className="text-[#9aa4af] text-[11px] font-[450] tracking-normal">
+                                                    {" "}
+                                                    h
+                                                </span>
                                             </strong>
-                                            <small>focused work</small>
+                                            <small className="text-[#9aa4af] text-[9px]">focused work</small>
                                         </div>
-                                        <div>
-                                            <strong>
+                                        <div className="flex flex-col gap-1">
+                                            <strong className="text-[#7ee787] text-[22px] leading-none font-[540] tabular-nums tracking-[-0.04em] max-[560px]:text-[20px]">
                                                 {last90.filter((record) => Number(record.focusedHours) > 0).length}
-                                                <span> / 90</span>
+                                                <span className="text-[#9aa4af] text-[11px] font-[450] tracking-normal">
+                                                    {" "}
+                                                    / 90
+                                                </span>
                                             </strong>
-                                            <small>days with focus</small>
+                                            <small className="text-[#9aa4af] text-[9px]">days with focus</small>
                                         </div>
-                                        <div>
-                                            <strong>
+                                        <div className="flex flex-col gap-1">
+                                            <strong className="text-[#7ee787] text-[22px] leading-none font-[540] tabular-nums tracking-[-0.04em] max-[560px]:text-[20px]">
                                                 {last90.length}
-                                                <span> / 90</span>
+                                                <span className="text-[#9aa4af] text-[11px] font-[450] tracking-normal">
+                                                    {" "}
+                                                    / 90
+                                                </span>
                                             </strong>
-                                            <small>days recorded</small>
+                                            <small className="text-[#9aa4af] text-[9px]">days recorded</small>
                                         </div>
                                     </div>
                                     {prior90.length ? (
-                                        <p className="comparison-note">
+                                        <p className="m-0 py-[10px] border-t border-[#2b323a] text-[#c2cad2] text-[10px] leading-[1.5]">
                                             Compared with the previous 90 days:{" "}
                                             {last90Hours - prior90Hours > 0 ? "+" : ""}
                                             {(last90Hours - prior90Hours).toFixed(1)} focused hours. The earlier window
                                             has {prior90.length} recorded {prior90.length === 1 ? "day" : "days"}.
                                         </p>
                                     ) : (
-                                        <p className="comparison-note">
+                                        <p className="m-0 py-[10px] border-t border-[#2b323a] text-[#c2cad2] text-[10px] leading-[1.5]">
                                             No earlier 90-day window has records to compare.
                                         </p>
                                     )}
-                                    <div className="retrospective-habits">
-                                        <span>Habit entries</span>
+                                    <div className="mt-[5px] flex items-center gap-[11px] flex-wrap text-[#838d98] text-[9px] max-[560px]:gap-[9px]">
+                                        <span className="mr-[1px] text-[#9aa4af]">Habit entries</span>
                                         {[
                                             ["attendance", "College"],
                                             ["exercise", "Exercise"],
@@ -1002,134 +1168,178 @@ function App() {
                                                 (record) => record[key] === "yes" || record[key] === "no",
                                             ).length;
                                             return (
-                                                <div key={key}>
+                                                <div className="flex gap-1 items-baseline" key={key}>
                                                     <span>{label}</span>
-                                                    <strong>{answered ? `${yes} yes / ${answered}` : "–"}</strong>
+                                                    <strong className="text-[#d5dde4] text-[9px] font-medium">
+                                                        {answered ? `${yes} yes / ${answered}` : "–"}
+                                                    </strong>
                                                 </div>
                                             );
                                         })}
                                     </div>
                                 </>
                             ) : (
-                                <div className="retrospective-empty">
-                                    <p>No days in this period have been recorded.</p>
-                                    <span>
+                                <div className="min-h-[116px] flex flex-col justify-center">
+                                    <p className="mt-0 mb-[5px] text-[#cbd3db] text-[11px]">
+                                        No days in this period have been recorded.
+                                    </p>
+                                    <span className="max-w-[380px] text-[#9aa4af] text-[10px] leading-[1.5]">
                                         When you start logging, this view will compare your entries with the preceding
                                         90 days.
                                     </span>
                                 </div>
                             )}
                         </section>
-                        <section className="highlights-panel">
-                            <p className="panel-overline">RECENT HIGHLIGHTS</p>
-                            <h3>What you worked on</h3>
+                        <section className="min-w-0 p-4 border border-[#2b323a] rounded-[8px] bg-[#12181f]">
+                            <p className={panelOverlineClass}>RECENT HIGHLIGHTS</p>
+                            <h3 className="mt-1 mb-[10px] text-[12px] font-[540]">What you worked on</h3>
                             {highlights.length ? (
-                                <div className="highlight-list">
+                                <div className="grid">
                                     {highlights.map((record) => (
-                                        <button key={record.date} onClick={() => openRecord(record.date)}>
-                                            <span>{dateLabel(record.date, { month: "short", day: "numeric" })}</span>
-                                            <strong>{record.work.split("\n")[0]}</strong>
+                                        <button
+                                            className={`${baseButtonClass} min-h-[43px] py-[6px] grid grid-cols-[42px_minmax(0,1fr)_15px] items-center gap-[7px] text-left border-0 border-b border-[#2b323a] last:border-b-0 bg-transparent [&_svg]:text-[#838d98]`}
+                                            key={record.date}
+                                            onClick={() => openRecord(record.date)}
+                                        >
+                                            <span className="text-[#9aa4af] text-[9px] whitespace-nowrap">
+                                                {dateLabel(record.date, { month: "short", day: "numeric" })}
+                                            </span>
+                                            <strong className="truncate text-[#d4dce3] text-[10px] font-medium">
+                                                {record.work.split("\n")[0]}
+                                            </strong>
                                             <Icon name="arrow" size={14} />
                                         </button>
                                     ))}
                                 </div>
                             ) : (
-                                <p className="pattern-empty">
+                                <p className="mt-6 mb-0 text-[#9aa4af] text-[10px] leading-[1.55]">
                                     Add a note about what you worked on. It will show up here.
                                 </p>
                             )}
                         </section>
                     </div>
                 </section>
-                <section className="recent-section" id="calendar">
-                    <div className="section-head recent-head">
+                <section className="pt-5 border-t border-[#292f37]" id="calendar">
+                    <div className="flex justify-between items-center gap-[18px] mb-[13px] max-[560px]:items-start">
                         <div>
-                            <div className="section-title">
-                                <h2>Recent days</h2>
+                            <div className="flex items-center gap-[10px]">
+                                <h2 className="m-0 text-[16px] leading-[1.4] font-[570] tracking-[-0.02em]">
+                                    Recent days
+                                </h2>
                             </div>
-                            <p className="section-note">Open any day to read or edit its record.</p>
+                            <p className={sectionNoteClass}>Open any day to read or edit its record.</p>
                         </div>
-                        <button className="secondary-btn" onClick={() => openRecord(previousKey)}>
+                        <button
+                            className={`${secondaryBtnBase} min-h-[33px] px-[14px] text-[11px] max-[560px]:min-h-[44px] max-[560px]:px-[9px]`}
+                            onClick={() => openRecord(previousKey)}
+                        >
                             Open yesterday
                         </button>
                     </div>
                     {!yearRecords.length ? (
-                        <div className="empty-records">
-                            <div className="empty-page-icon">
+                        <div className="min-h-[106px] py-[18px] px-4 flex items-center gap-[13px] border border-dashed border-[#343d46] rounded-[7px] max-[560px]:flex-wrap max-[560px]:gap-[10px] max-[560px]:py-[14px] max-[560px]:px-3">
+                            <div className="shrink-0 grow-0 basis-[35px] w-[35px] h-[35px] grid place-items-center text-[#9aa4af] rounded-[7px] bg-[#1b2128]">
                                 <Icon name="book" size={20} />
                             </div>
-                            <div>
-                                <h3>Your first entry can be small.</h3>
-                                <p>Record what happened, even if it was not the day you planned.</p>
+                            <div className="max-[560px]:flex-1 max-[560px]:min-w-[170px]">
+                                <h3 className="mt-0 mb-[3px] text-[12px] font-[550]">
+                                    Your first entry can be small.
+                                </h3>
+                                <p className="m-0 text-[#9aa4af] text-[11px]">
+                                    Record what happened, even if it was not the day you planned.
+                                </p>
                             </div>
-                            <button className="text-btn" onClick={() => openRecord(previousKey)}>
+                            <button
+                                className={`${textBtnClass} ml-auto text-[#7ee787] whitespace-nowrap max-[560px]:ml-[45px]`}
+                                onClick={() => openRecord(previousKey)}
+                            >
                                 Write yesterday’s record
                             </button>
                         </div>
                     ) : (
-                        <div className="recent-list">
+                        <div className="border-t border-[#292f37]">
                             {[...yearRecords]
                                 .sort((a, b) => b.date.localeCompare(a.date))
                                 .slice(0, 5)
                                 .map((record) => (
                                     <button
                                         key={record.date}
-                                        className="recent-row"
+                                        className={`${baseButtonClass} w-full min-h-[60px] py-2 pr-2 pl-1 flex items-center gap-[14px] border-0 border-b border-[#252b32] bg-transparent text-left transition-[background] duration-[120ms] motion-reduce:transition-none hover:bg-[#151a20] [&_svg]:text-[#838d98] max-[560px]:gap-2`}
                                         onClick={() => openRecord(record.date)}
                                     >
-                                        <span className="recent-date">
-                                            <strong>
+                                        <span className="w-[33px] flex flex-col items-center leading-[1.15]">
+                                            <strong className="text-[15px] font-medium">
                                                 {new Intl.DateTimeFormat("en", { day: "2-digit" }).format(
                                                     new Date(`${record.date}T12:00:00`),
                                                 )}
                                             </strong>
-                                            <small>
+                                            <small className="mt-[2px] text-[#9aa4af] text-[9px]">
                                                 {new Intl.DateTimeFormat("en", { month: "short" }).format(
                                                     new Date(`${record.date}T12:00:00`),
                                                 )}
                                             </small>
                                         </span>
-                                        <span className="recent-summary">
-                                            <strong>{record.work?.split("\n")[0] || "A day recorded"}</strong>
-                                            <small>
+                                        <span className="min-w-0 flex-1 flex flex-col gap-[3px] max-[560px]:max-w-[calc(100%-145px)]">
+                                            <strong className="truncate text-[#d7dee5] text-[11px] font-medium">
+                                                {record.work?.split("\n")[0] || "A day recorded"}
+                                            </strong>
+                                            <small className="text-[#9aa4af] text-[10px]">
                                                 {dateLabel(record.date, { weekday: "short", year: "numeric" })}
                                             </small>
                                         </span>
-                                        <span className="recent-hours">
+                                        <span className="text-[#7ee787] text-[11px] tabular-nums">
                                             {Number(record.focusedHours || 0).toFixed(1)} h
                                         </span>
-                                        {record.edited && <span className="edited-badge">Edited</span>}
+                                        {record.edited && (
+                                            <span className={`${editedBadgeClass} max-[560px]:hidden`}>Edited</span>
+                                        )}
                                         <Icon name="arrow" size={16} />
                                     </button>
                                 ))}
                         </div>
                     )}
                 </section>
-                <section className="reflection-line" id="reflection">
-                    <span className="reflection-icon">
+                <section
+                    className="min-h-[60px] mt-[26px] flex items-center gap-[10px] border-t border-[#252b32] text-[#9aa4af] max-[560px]:gap-[7px]"
+                    id="reflection"
+                >
+                    <span className="text-[#9aa4af]">
                         <Icon name="book" size={16} />
                     </span>
-                    <p>Reflection belongs to the day it came from.</p>
-                    <button className="text-btn" onClick={() => openRecord(previousKey)}>
+                    <p className="m-0 text-[11px] max-[560px]:text-[10px]">
+                        Reflection belongs to the day it came from.
+                    </p>
+                    <button
+                        className={`${textBtnClass} ml-auto max-[560px]:min-h-[44px] max-[560px]:text-[10px] max-[560px]:whitespace-nowrap`}
+                        onClick={() => openRecord(previousKey)}
+                    >
                         Open your journal <Icon name="arrow" size={14} />
                     </button>
                 </section>
             </main>
-            <footer className="footer">
-                <span>DAYMARK</span>
-                <span>A record of your own making</span>
-                <button onClick={logout}>Sign out</button>
+            <footer className="min-h-[55px] mt-[17px] px-[max(28px,calc((100vw-1030px)/2))] flex gap-[13px] items-center border-t border-[#242a31] text-[#838d98] text-[9px] max-[760px]:px-[19px] max-[560px]:min-h-[49px] max-[560px]:mt-[7px] max-[560px]:px-[15px]">
+                <span className="text-[#96a0aa] text-[9px] tracking-[0.08em]">DAYMARK</span>
+                <span className="pl-3 border-l border-[#343b44]">A record of your own making</span>
+                <button
+                    className={`${baseButtonClass} ml-auto border-0 bg-transparent text-[#838d98] text-[10px] enabled:hover:text-[#e6edf3] max-[560px]:min-h-[44px]`}
+                    onClick={logout}
+                >
+                    Sign out
+                </button>
             </footer>
 
             {notice && (
-                <div className="toast" role="status">
-                    <span className="toast-dot" />
+                <div
+                    className="fixed z-30 right-6 bottom-[22px] min-h-[40px] px-[14px] flex items-center gap-2 border border-[#3c4b40] rounded-[6px] bg-[#17231a] text-[#dceee0] shadow-[0_7px_24px_rgba(0,0,0,0.25)] text-[11px] max-[560px]:right-3 max-[560px]:bottom-3"
+                    role="status"
+                >
+                    <span className="w-[6px] h-[6px] rounded-full bg-[#3fb950]" />
                     <span>{notice}</span>
                 </div>
             )}
             {selectedDate && editor && (
                 <div
-                    className="dialog-backdrop"
+                    className="fixed z-20 inset-0 overflow-auto p-6 flex justify-center items-start bg-[#020508]/[0.74] backdrop-blur-[2px] max-[560px]:p-2"
                     onMouseDown={(event) => {
                         if (event.target === event.currentTarget && !timerOpen) {
                             setSelectedDate(null);
@@ -1137,16 +1347,26 @@ function App() {
                         }
                     }}
                 >
-                    <section className="record-dialog" role="dialog" aria-modal="true" aria-labelledby="record-title">
-                        <header className="dialog-head">
+                    <section
+                        ref={recordDialogRef}
+                        className="w-[min(100%,610px)] max-h-[calc(100vh-48px)] m-auto flex flex-col border border-[#3a424b] rounded-[10px] bg-[#11171e] shadow-[0_16px_45px_rgba(0,0,0,0.3)] max-[560px]:max-h-[calc(100dvh-16px)] max-[560px]:rounded-[8px]"
+                        role="dialog"
+                        aria-modal="true"
+                        aria-labelledby="record-title"
+                    >
+                        <header className="shrink-0 grow-0 basis-auto pt-5 px-[22px] pb-[15px] flex justify-between items-center border-b border-[#2a3139] max-[560px]:pt-4 max-[560px]:px-[15px] max-[560px]:pb-[13px]">
                             <div>
-                                <p className="panel-overline">DAILY RECORD</p>
-                                <h2 id="record-title" tabIndex="-1">
+                                <p className={panelOverlineClass}>DAILY RECORD</p>
+                                <h2
+                                    id="record-title"
+                                    tabIndex="-1"
+                                    className={`mt-[5px] mb-0 text-[19px] leading-[1.4] font-[540] tracking-[-0.035em] ${focusRingClass}`}
+                                >
                                     {dateLabel(selectedDate)}
                                 </h2>
                             </div>
                             <button
-                                className="icon-button close-button"
+                                className={`${iconBtnBase} w-[31px] h-[31px] text-[0px]`}
                                 onClick={() => {
                                     setSelectedDate(null);
                                     setTimerOpen(false);
@@ -1157,14 +1377,18 @@ function App() {
                                 <Icon name="close" size={19} />
                             </button>
                         </header>
-                        <form className="record-form" onSubmit={saveRecord}>
-                            <div className="record-scroll">
-                                <div className="hours-row">
-                                    <label className="field-label" htmlFor="focused-hours">
+                        <form className="min-h-0 flex flex-1 flex-col" onSubmit={saveRecord}>
+                            <div className="overflow-auto pt-[19px] px-[22px] pb-6 max-[560px]:pt-[15px] max-[560px]:px-[15px] max-[560px]:pb-[18px] max-[370px]:px-[11px]">
+                                <div className="min-h-[40px] flex items-center gap-[10px]">
+                                    <label
+                                        className="cursor-pointer block m-0 mr-auto text-[#d8dfe6] text-[11px] font-[550]"
+                                        htmlFor="focused-hours"
+                                    >
                                         Focused work
                                     </label>
-                                    <div className="hours-input-wrap">
+                                    <div className="relative w-[100px]">
                                         <input
+                                            className={`w-full h-[37px] pr-[34px] pl-[10px] border border-[#39434d] rounded-[6px] bg-[#0c1117] text-[#e6edf3] tabular-nums placeholder:text-[#737d87] ${interactiveFocusClass}`}
                                             id="focused-hours"
                                             type="number"
                                             min="0"
@@ -1174,16 +1398,25 @@ function App() {
                                             onChange={(event) => updateEditor("focusedHours", event.target.value)}
                                             placeholder="Hours"
                                         />
-                                        <span>hours</span>
+                                        <span className="absolute right-2 top-3 text-[#9aa4af] text-[9px]">hours</span>
                                     </div>
-                                    <button type="button" className="timer-inline" onClick={() => setTimerOpen(true)}>
+                                    <button
+                                        ref={timerInlineRef}
+                                        type="button"
+                                        className={`${baseButtonClass} min-h-[34px] px-2 inline-flex items-center gap-[5px] border border-[#39434d] rounded-[5px] bg-[#191f27] text-[#9aa4af] text-[10px] [&_svg]:text-[#7ee787] enabled:hover:text-[#e6edf3] enabled:hover:bg-[#222a32] max-[560px]:min-h-[44px] max-[560px]:px-[9px]`}
+                                        onClick={() => setTimerOpen(true)}
+                                    >
                                         <Icon name="timer" size={15} /> Track time
                                     </button>
                                 </div>
-                                <label className="field-label" htmlFor="work-notes">
+                                <label
+                                    className="block mt-[2px] mb-2 text-[#d8dfe6] text-[11px] font-[550]"
+                                    htmlFor="work-notes"
+                                >
                                     What did you work on or finish?
                                 </label>
                                 <textarea
+                                    className={textareaClass}
                                     id="work-notes"
                                     rows="3"
                                     value={editor.work}
@@ -1191,15 +1424,23 @@ function App() {
                                     placeholder="The assignment, the errand, the small thing you finally finished…"
                                 />
                                 {priorPlan && (
-                                    <fieldset className="prior-plan">
-                                        <legend>Yesterday’s commitments</legend>
-                                        <p>Mark what happened. Your notes above are the context.</p>
+                                    <fieldset className="min-w-0 mt-[17px] mx-0 mb-0 p-0 border-0">
+                                        <legend className="mb-[7px] text-[#d8dfe6] text-[11px] font-[550]">
+                                            Yesterday’s commitments
+                                        </legend>
+                                        <p className="mt-0 mb-2 text-[#9aa4af] text-[10px]">
+                                            Mark what happened. Your notes above are the context.
+                                        </p>
                                         {priorPlan.commitments
                                             .map((item, index) => ({ item, index }))
                                             .filter(({ item }) => item.text?.trim())
                                             .map(({ item, index }) => (
-                                                <label key={index}>
+                                                <label
+                                                    className="cursor-pointer min-h-[39px] flex items-center gap-[9px] border-b border-[#272e36] text-[#cbd3db] text-[10px] max-[560px]:min-h-[44px]"
+                                                    key={index}
+                                                >
                                                     <input
+                                                        className={`cursor-pointer w-4 h-4 accent-[#3fb950] ${interactiveFocusClass} max-[560px]:w-5 max-[560px]:h-5`}
                                                         type="checkbox"
                                                         checked={item.completed}
                                                         onChange={(event) =>
@@ -1221,16 +1462,19 @@ function App() {
                                             ))}
                                     </fieldset>
                                 )}
-                                <fieldset className="habit-fields">
-                                    <legend>Day markers</legend>
+                                <fieldset className="min-w-0 mt-5 mx-0 mb-0 p-0 border-0">
+                                    <legend className="mb-[7px] text-[#d8dfe6] text-[11px] font-[550]">Day markers</legend>
                                     {[
                                         ["attendance", "College"],
                                         ["exercise", "Exercise"],
                                         ["release", "Release"],
                                     ].map(([key, label]) => (
-                                        <div className="choice-row" key={key}>
+                                        <div
+                                            className="min-h-[42px] flex justify-between items-center gap-[10px] border-b border-[#272e36] text-[#bbc4ce] text-[11px]"
+                                            key={key}
+                                        >
                                             <span>{label}</span>
-                                            <div className="choices">
+                                            <div className="flex gap-[5px] max-[560px]:gap-1 max-[370px]:gap-[3px]">
                                                 {(key === "release"
                                                     ? [
                                                           ["yes", "Yes"],
@@ -1245,7 +1489,11 @@ function App() {
                                                     <button
                                                         key={value}
                                                         type="button"
-                                                        className={`choice-btn ${editor[key] === value ? "selected" : ""}`}
+                                                        className={`${baseButtonClass} min-h-[30px] px-[10px] border rounded-[5px] text-[10px] transition-[background,color,border] duration-[140ms] motion-reduce:transition-none enabled:hover:text-[#e6edf3] enabled:hover:border-[#68737e] max-[560px]:min-h-[44px] max-[560px]:px-2 max-[370px]:px-[6px] max-[370px]:text-[9px] ${
+                                                            editor[key] === value
+                                                                ? "text-[#c5f4cb] bg-[#183421] border-[#376b40]"
+                                                                : "bg-transparent border-[#3a424a] text-[#9aa4af]"
+                                                        }`}
                                                         aria-pressed={editor[key] === value}
                                                         onClick={() =>
                                                             updateEditor(key, editor[key] === value ? "" : value)
@@ -1258,49 +1506,66 @@ function App() {
                                         </div>
                                     ))}
                                 </fieldset>
-                                <div className="time-fields">
-                                    <label>
+                                <div className="grid grid-cols-3 gap-[10px] mt-[18px] max-[560px]:gap-[7px]">
+                                    <label className="cursor-pointer text-[#d8dfe6] text-[10px]">
                                         Wake-up time
                                         <input
+                                            className={timeInputClass}
                                             type="time"
                                             value={editor.wakeTime}
                                             onChange={(event) => updateEditor("wakeTime", event.target.value)}
                                         />
                                     </label>
-                                    <label>
+                                    <label className="cursor-pointer text-[#d8dfe6] text-[10px]">
                                         Phone away
                                         <input
+                                            className={timeInputClass}
                                             type="time"
                                             value={editor.phoneAwayTime}
                                             onChange={(event) => updateEditor("phoneAwayTime", event.target.value)}
                                         />
                                     </label>
-                                    <label>
+                                    <label className="cursor-pointer text-[#d8dfe6] text-[10px]">
                                         Went to sleep
                                         <input
+                                            className={timeInputClass}
                                             type="time"
                                             value={editor.sleepTime}
                                             onChange={(event) => updateEditor("sleepTime", event.target.value)}
                                         />
                                     </label>
                                 </div>
-                                <label className="field-label" htmlFor="journal-notes">
+                                <label
+                                    className="block mt-[18px] mb-2 text-[#d8dfe6] text-[11px] font-[550]"
+                                    htmlFor="journal-notes"
+                                >
                                     A note about the day
                                 </label>
                                 <textarea
+                                    className={textareaClass}
                                     id="journal-notes"
                                     rows="4"
                                     value={editor.journal}
                                     onChange={(event) => updateEditor("journal", event.target.value)}
                                     placeholder="What had your attention? What would you like to remember?"
                                 />
-                                <fieldset className="commitment-fields">
-                                    <legend>Tomorrow’s commitments</legend>
-                                    <p>Three things you intend to do. Check them from that day’s record.</p>
+                                <fieldset className="min-w-0 mt-5 mx-0 mb-0 p-0 border-0">
+                                    <legend className="mb-[7px] text-[#d8dfe6] text-[11px] font-[550]">
+                                        Tomorrow’s commitments
+                                    </legend>
+                                    <p className="mt-[-1px] mb-[10px] text-[#9aa4af] text-[10px]">
+                                        Three things you intend to do. Check them from that day’s record.
+                                    </p>
                                     {editor.commitments.slice(0, 3).map((item, index) => (
-                                        <label className="commitment-input" key={index}>
-                                            <span>{String(index + 1).padStart(2, "0")}</span>
+                                        <label
+                                            className="cursor-pointer min-h-[41px] flex items-center gap-[9px] border-b border-[#272e36]"
+                                            key={index}
+                                        >
+                                            <span className="w-5 text-[#838d98] text-[9px] tabular-nums">
+                                                {String(index + 1).padStart(2, "0")}
+                                            </span>
                                             <input
+                                                className="w-full h-8 px-2 border border-transparent rounded-[6px] bg-transparent text-[#e6edf3] text-[10px] outline-none transition-[border,box-shadow] duration-150 motion-reduce:transition-none placeholder:text-[#737d87] focus:border-[#39434d] focus:bg-[#0c1117] focus:shadow-[0_0_0_2px_rgba(63,185,80,0.13)] focus-visible:rounded-[4px]"
                                                 value={item.text}
                                                 onChange={(event) =>
                                                     updateCommitment(index, "text", event.target.value)
@@ -1316,6 +1581,7 @@ function App() {
                                             />
                                             {item.text && (
                                                 <input
+                                                    className={`cursor-pointer accent-[#3fb950] w-[15px] h-[15px] ${interactiveFocusClass} max-[560px]:w-5 max-[560px]:h-5`}
                                                     type="checkbox"
                                                     aria-label={`Mark commitment ${index + 1} complete`}
                                                     checked={item.completed}
@@ -1328,21 +1594,21 @@ function App() {
                                     ))}
                                 </fieldset>
                                 {editor.edited && (
-                                    <div className="modified-line">
-                                        <span className="edited-badge">Edited</span>
+                                    <div className="mt-[15px] flex items-center gap-[9px] text-[#9aa4af] text-[9px]">
+                                        <span className={editedBadgeClass}>Edited</span>
                                         <span>Last changed {new Date(editor.lastModifiedAt).toLocaleString()}</span>
                                     </div>
                                 )}
                                 {saveError && (
-                                    <p className="form-error" role="alert">
+                                    <p className="mt-[11px] mb-0 text-[#ff938a] text-[11px]" role="alert">
                                         {saveError}
                                     </p>
                                 )}
                             </div>
-                            <footer className="dialog-actions">
+                            <footer className="py-[13px] px-[22px] flex justify-end gap-2 border-t border-[#2a3139] max-[560px]:py-[10px] max-[560px]:px-[15px]">
                                 <button
                                     type="button"
-                                    className="secondary-btn"
+                                    className={`${secondaryBtnBase} min-h-[35px] px-[14px] text-[12px] max-[560px]:min-h-[44px]`}
                                     onClick={() => {
                                         setSelectedDate(null);
                                         openerRef.current?.focus?.();
@@ -1350,7 +1616,11 @@ function App() {
                                 >
                                     Close
                                 </button>
-                                <button className="primary-btn" type="submit" disabled={saving}>
+                                <button
+                                    className={`${primaryBtnBase} min-h-[35px] px-[14px] text-[12px] max-[560px]:min-h-[44px]`}
+                                    type="submit"
+                                    disabled={saving}
+                                >
                                     {saving
                                         ? "Saving…"
                                         : editor.edited || recordMap.has(selectedDate)
@@ -1361,44 +1631,67 @@ function App() {
                         </form>
                     </section>
                     {timerOpen && (
-                        <section className="timer-dialog" role="dialog" aria-modal="true" aria-labelledby="timer-title">
-                            <header>
+                        <section
+                            ref={timerDialogRef}
+                            className="fixed z-[22] top-1/2 left-1/2 w-[min(calc(100%-34px),370px)] p-5 -translate-x-1/2 -translate-y-1/2 border border-[#414b55] rounded-[10px] bg-[#171e26] shadow-[0_18px_60px_rgba(0,0,0,0.5)] max-[560px]:p-[17px]"
+                            role="dialog"
+                            aria-modal="true"
+                            aria-labelledby="timer-title"
+                        >
+                            <header className="flex justify-between items-center">
                                 <div>
-                                    <p className="panel-overline">FOCUS SESSION</p>
-                                    <h2 id="timer-title" tabIndex="-1">
+                                    <p className={panelOverlineClass}>FOCUS SESSION</p>
+                                    <h2
+                                        id="timer-title"
+                                        tabIndex="-1"
+                                        className={`mt-[5px] mb-0 text-[15px] leading-[1.4] font-[570] tracking-[-0.02em] ${focusRingClass}`}
+                                    >
                                         Stay with one thing.
                                     </h2>
                                 </div>
                                 <button
-                                    className="icon-button"
+                                    className={iconBtnClass}
                                     onClick={() => {
                                         setTimerRunning(false);
                                         setTimerOpen(false);
-                                        document.querySelector(".timer-inline")?.focus();
+                                        timerInlineRef.current?.focus();
                                     }}
                                     aria-label="Close focus timer"
                                 >
                                     <Icon name="close" size={18} />
                                 </button>
                             </header>
-                            <p className="timer-display" aria-live="off">
+                            <p
+                                className="mt-[25px] mb-[5px] text-[#7ee787] text-[42px] tabular-nums tracking-[-0.045em] text-center"
+                                aria-live="off"
+                            >
                                 {focusTime}
                             </p>
-                            <p className="timer-note">
+                            <p className="m-0 text-[#9aa4af] text-[10px] text-center">
                                 This session will add to {dateLabel(selectedDate, { month: "short", day: "numeric" })}{" "}
                                 when you finish.
                             </p>
-                            <div className="timer-actions">
+                            <div className="mt-[23px] flex justify-center items-center gap-[13px] max-[560px]:gap-2">
                                 {timerRunning ? (
-                                    <button className="secondary-btn" onClick={() => setTimerRunning(false)}>
+                                    <button
+                                        className={`${secondaryBtnBase} min-w-[112px] min-h-[37px] px-[14px] text-[12px]`}
+                                        onClick={() => setTimerRunning(false)}
+                                    >
                                         Pause
                                     </button>
                                 ) : (
-                                    <button className="primary-btn" onClick={() => setTimerRunning(true)}>
+                                    <button
+                                        className={`${primaryBtnBase} min-w-[112px] min-h-[37px] px-[14px] text-[12px]`}
+                                        onClick={() => setTimerRunning(true)}
+                                    >
                                         {timerSeconds ? "Resume session" : "Start session"}
                                     </button>
                                 )}
-                                <button className="text-btn" disabled={timerSeconds < 60} onClick={addTimerHours}>
+                                <button
+                                    className={`${textBtnClass} min-h-[37px] max-[560px]:text-[10px]`}
+                                    disabled={timerSeconds < 60}
+                                    onClick={addTimerHours}
+                                >
                                     Add time to record
                                 </button>
                             </div>
