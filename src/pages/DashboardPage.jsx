@@ -13,7 +13,7 @@ const blankRecord = (date) => ({
     focusedHours: "",
     work: "",
     attendance: "",
-    release: "",
+    reset: "",
     wakeTime: "",
     sleepTime: "",
     journal: "",
@@ -954,7 +954,7 @@ function App() {
                         <div className="grid gap-5 pt-[27px] pb-[22px] max-[560px]:py-5 max-[560px]:pb-4">
                             {[
                                 ["attendance", "College"],
-                                ["release", "Release"],
+                                ["reset", "Reset"],
                             ].map(([key, label]) => {
                                 const value = habitPercent(key);
                                 return (
@@ -1227,7 +1227,7 @@ function App() {
                                         <span className="mr-[1px] text-[#9aa4af]">Habit entries</span>
                                         {[
                                             ["attendance", "College"],
-                                            ["release", "Release"],
+                                            ["reset", "Reset"],
                                         ].map(([key, label]) => {
                                             const yes = retrospectiveRecords.filter((record) => record[key] === "yes").length;
                                             const answered = retrospectiveRecords.filter(
@@ -1524,7 +1524,7 @@ function App() {
                                     <legend className="mb-[7px] text-[#d8dfe6] text-sm font-[550]">Day markers</legend>
                                     {[
                                         ["attendance", "College"],
-                                        ["release", "Release"],
+                                        ["reset", "Reset"],
                                     ].map(([key, label]) => (
                                         <div
                                             className="min-h-[42px] flex justify-between items-center gap-[10px] border-b border-[#272e36] text-[#bbc4ce] text-sm"

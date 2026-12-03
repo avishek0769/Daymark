@@ -24,7 +24,7 @@ const dailyRecordSchema = new mongoose.Schema(
         focusedHours: { type: Number, min: 0, max: 24, default: 0 },
         work: { type: String, default: "" },
         attendance: { type: String, enum: ["yes", "no", ""], default: "" },
-        release: { type: String, enum: ["yes", "no", ""], default: "" },
+        reset: { type: String, enum: ["yes", "no", ""], default: "" },
         wakeTime: { type: String, default: "" },
         sleepTime: { type: String, default: "" },
         journal: { type: String, default: "" },

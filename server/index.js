@@ -111,7 +111,7 @@ app.put("/api/records/:date", requireAuth, async (req, res) => {
         focusedHours: hours,
         work: String(body.work || "").slice(0, 5000),
         attendance: ["yes", "no", ""].includes(body.attendance) ? body.attendance : "",
-        release: ["yes", "no", ""].includes(body.release) ? body.release : "",
+        reset: ["yes", "no", ""].includes(body.reset) ? body.reset : "",
         wakeTime: String(body.wakeTime || "").slice(0, 5),
         sleepTime: String(body.sleepTime || "").slice(0, 5),
         journal: String(body.journal || "").slice(0, 5000),
@@ -165,7 +165,17 @@ if (!process.env.MONGODB_URI || !jwtSecret) {
 
 mongoose
     .connect(process.env.MONGODB_URI)
-    .then(() => app.listen(port, () => console.log(`Daymark API listening on ${port}`)))
+    .then(async () => {
+        const migration = await DailyRecord.collection.updateMany(
+            { release: { $exists: true } },
+            [
+                { $set: { reset: { $ifNull: ["$reset", "$release"] } } },
+                { $unset: "release" },
+            ],
+        );
+        if (migration.modifiedCount) console.log(`Renamed the habit field on ${migration.modifiedCount} records.`);
+        app.listen(port, () => console.log(`Daymark API listening on ${port}`));
+    })
     .catch((error) => {
         console.error("MongoDB connection failed:", error.message);
         process.exit(1);
