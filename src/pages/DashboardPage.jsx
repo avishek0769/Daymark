@@ -515,11 +515,23 @@ function App() {
 
     const recordMap = useMemo(() => new Map(records.map((record) => [record.date, record])), [records]);
     const suggestedLogDate = useMemo(() => {
-        const cursor = new Date(`${todayKey}T12:00:00`);
-        cursor.setDate(cursor.getDate() - 1);
-        for (let day = 0; day < 3660 && recordMap.has(iso(cursor)); day += 1) cursor.setDate(cursor.getDate() - 1);
-        return iso(cursor);
-    }, [recordMap]);
+        if (!recordMap.has(todayKey)) return todayKey;
+        const firstCurrentYearDate = records
+            .map((record) => record.date)
+            .filter((date) => date.startsWith(String(today.getFullYear())))
+            .sort()[0];
+        if (!firstCurrentYearDate) return todayKey;
+        const cursor = new Date(`${firstCurrentYearDate}T12:00:00`);
+        const currentDay = new Date(`${todayKey}T12:00:00`);
+        while (cursor < currentDay) {
+            if (!recordMap.has(iso(cursor))) return iso(cursor);
+            cursor.setDate(cursor.getDate() + 1);
+        }
+        return todayKey;
+    }, [recordMap, records]);
+    const suggestedLogLabel = suggestedLogDate === todayKey
+        ? "Log Today"
+        : `Log ${dateLabel(suggestedLogDate, { month: "short", day: "numeric" })}`;
     const yearRecords = records.filter((record) => record.date.startsWith(String(year)));
     const totalHours = yearRecords.reduce((sum, record) => sum + Number(record.focusedHours || 0), 0);
     const avgHours = yearRecords.length ? totalHours / yearRecords.length : 0;
@@ -806,11 +818,11 @@ function App() {
                     </div>
                     <button
                         className={`${primaryBtnBase} min-w-[142px] min-h-[41px] px-[14px] text-sm max-[560px]:min-w-[44px] max-[560px]:w-[44px] max-[560px]:min-h-[44px] max-[560px]:p-0 max-[560px]:mt-[23px]`}
-                        aria-label={`Log ${dateLabel(suggestedLogDate, { month: "long", day: "numeric" })}`}
+                        aria-label={`${suggestedLogLabel} (${dateLabel(suggestedLogDate, { month: "long", day: "numeric" })})`}
                         onClick={() => openRecord(suggestedLogDate)}
                     >
                         <Icon name="plus" size={17} />
-                        <span className="max-[560px]:hidden">Log last unrecorded day</span>
+                        <span className="max-[560px]:hidden">{suggestedLogLabel}</span>
                     </button>
                 </section>
                 <section
@@ -1023,7 +1035,7 @@ function App() {
                         </div>
                     </section>
                 </div>
-                <section className="grid grid-cols-[1.15fr_1.15fr_0.9fr] gap-3 pb-[27px] max-[560px]:grid-cols-2">
+                <section className="grid grid-cols-[1.15fr_1.15fr_0.9fr] gap-3 pb-[27px] max-[560px]:grid-cols-1">
                     <section className={patternCardClass}>
                         <p className={panelOverlineClass}>RECENT PACE</p>
                         <h2 className="mt-[5px] mb-0 text-base leading-[1.4] font-[570] tracking-[-0.02em]">
@@ -1103,7 +1115,7 @@ function App() {
                             Every calendar day stays in the denominator.
                         </p>
                     </section>
-                    <section className={`${patternCardClass} max-[560px]:col-span-full max-[560px]:min-h-[125px]`}>
+                    <section className={`${patternCardClass} max-[560px]:min-h-[125px]`}>
                         <p className={panelOverlineClass}>REST & RHYTHM</p>
                         <h2 className="mt-[5px] mb-0 text-base leading-[1.4] font-[570] tracking-[-0.02em]">
                             Typical timing
