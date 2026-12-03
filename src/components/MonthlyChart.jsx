@@ -13,16 +13,16 @@ export default function MonthlyChart({ data }) {
                         </linearGradient>
                     </defs>
                     <CartesianGrid vertical={false} stroke="#262d35" strokeDasharray="2 5" />
-                    <XAxis dataKey="month" axisLine={false} tickLine={false} tick={{ fill: "#838d98", fontSize: 11 }} />
+                    <XAxis dataKey="month" axisLine={false} tickLine={false} tick={{ fill: "#838d98", fontSize: 14 }} />
                     <YAxis
                         axisLine={false}
                         tickLine={false}
-                        tick={{ fill: "#838d98", fontSize: 11 }}
+                        tick={{ fill: "#838d98", fontSize: 14 }}
                         allowDecimals={false}
                     />
                     <Tooltip
                         content={({ active, payload, label }) => active && payload?.length ? (
-                            <div className="rounded-md border border-[#39424b] bg-[#1c222a] px-3 py-2 text-xs text-[#e6edf3] shadow-lg">
+                            <div className="rounded-md border border-[#39424b] bg-[#1c222a] px-3 py-2 text-sm text-[#e6edf3] shadow-lg">
                                 <p className="mb-1 text-[#8b949e]">{label}</p>
                                 <p>{payload[0].value} h <span className="text-[#8b949e]">Focused</span></p>
                             </div>

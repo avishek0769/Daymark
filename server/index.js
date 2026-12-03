@@ -111,15 +111,13 @@ app.put("/api/records/:date", requireAuth, async (req, res) => {
         focusedHours: hours,
         work: String(body.work || "").slice(0, 5000),
         attendance: ["yes", "no", ""].includes(body.attendance) ? body.attendance : "",
-        exercise: ["yes", "no", ""].includes(body.exercise) ? body.exercise : "",
-        release: ["yes", "no", "prefer-not-to-say", ""].includes(body.release) ? body.release : "",
+        release: ["yes", "no", ""].includes(body.release) ? body.release : "",
         wakeTime: String(body.wakeTime || "").slice(0, 5),
-        phoneAwayTime: String(body.phoneAwayTime || "").slice(0, 5),
         sleepTime: String(body.sleepTime || "").slice(0, 5),
         journal: String(body.journal || "").slice(0, 5000),
         commitments: Array.isArray(body.commitments)
             ? body.commitments
-                  .slice(0, 3)
+                  .slice(0, 20)
                   .map((item) => ({ text: String(item.text || "").slice(0, 240), completed: Boolean(item.completed) }))
             : [],
         lastModifiedAt: new Date(),
