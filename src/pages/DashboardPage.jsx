@@ -1,4 +1,5 @@
 import React, { Suspense, lazy, useEffect, useMemo, useRef, useState } from "react";
+import daymarkLogo from "../assets/Daymark-logo.png";
 
 const MonthlyChart = lazy(() => import("../components/MonthlyChart.jsx"));
 
@@ -754,7 +755,7 @@ function App() {
                     href="#overview"
                     aria-label="Daymark home"
                 >
-                    <img className="h-7 w-7 md:h-10 md:w-10 object-contain" src="/src/assets/Daymark-logo.png" alt="" />
+                    <img className="h-7 w-7 md:h-10 md:w-10 object-contain" src={daymarkLogo} alt="" />
                     <span className="text-sm md:text-[1.5rem]">Daymark</span>
                 </a>
                 <nav
