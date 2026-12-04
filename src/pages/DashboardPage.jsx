@@ -754,7 +754,8 @@ function App() {
                     href="#overview"
                     aria-label="Daymark home"
                 >
-                    <span>DAYMARK</span>
+                    <img className="h-7 w-7 md:h-10 md:w-10 object-contain" src="/src/assets/Daymark-logo.png" alt="" />
+                    <span className="text-sm md:text-[1.5rem]">Daymark</span>
                 </a>
                 <nav
                     className="flex self-stretch gap-[27px] max-[760px]:gap-[17px] max-[560px]:gap-[13px] max-[370px]:gap-[9px]"
